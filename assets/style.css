@@ -1,20 +1,20 @@
-/* Cutroom Pro product page. The look of an edit bay: a dark room, timecodes, clip colours from the timeline.
+/* Super Cut Pro product page. The look of an edit bay: a dark room, timecodes, clip colours from the timeline.
    No vh units anywhere: inside the store's iframe vh is the frame's height. */
 :root {
   --ink: #0b0c10;
   --night: #060709;
-  --panel: #14161c;
-  --raise: #1b1e25;
-  --line: #2a2e38;
+  --panel: #16181d;
+  --raise: #1d2026;
+  --line: #252830;
   --text: #f3f1ec;
   --soft: #c9ccd3;
   --grey: #9aa0ab;
-  --blue: #3d8bff;
-  --blue2: #76a9ff;
-  --lav: #8f87d3;
-  --pink: #c98ad8;
-  --mint: #25b98a;
-  --amber: #ffb02e;
+  --blue: #c6ef4a;     /* volt: the accent */
+  --blue2: #d8f77c;
+  --lav: #5b7cfa;      /* cobalt: video */
+  --pink: #46b4f0;     /* sky: titles */
+  --mint: #f0a33a;     /* amber: audio */
+  --amber: #ff8a3d;
   --r: 12px;
   --font: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
 }
@@ -43,11 +43,12 @@ b, strong { font-weight: 700; color: var(--text); }
   padding: 120px 0 34px;
   background: linear-gradient(to top, rgba(6, 7, 9, 0.92), rgba(6, 7, 9, 0.55) 55%, rgba(6, 7, 9, 0));
 }
-.mark { display: grid; gap: 5px; width: 54px; margin-bottom: 18px; }
-.mark i { display: block; height: 11px; border-radius: 4px; }
-.mark i:nth-child(1) { background: var(--lav); width: 100%; }
-.mark i:nth-child(2) { background: var(--pink); width: 72%; margin-left: 22%; }
-.mark i:nth-child(3) { background: var(--mint); width: 86%; }
+/* the Super Cut mark: a volt square split by a slanted cut */
+.mark { position: relative; width: 54px; height: 54px; margin-bottom: 18px; border-radius: 12px; background: var(--blue);
+  overflow: hidden; }
+.mark::after { content: ""; position: absolute; left: -8px; top: 41px; width: 72px; height: 9px; background: var(--night);
+  transform: rotate(-45deg); transform-origin: 0 50%; }
+.mark i { display: none; }
 h1 {
   margin: 0;
   font-weight: 800;
@@ -76,8 +77,8 @@ h1 em { font-style: normal; color: var(--blue); }
 }
 .ruler .head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--blue); }
 .ruler .head::before {
-  content: ""; position: absolute; top: 0; left: -6px;
-  border: 7px solid transparent; border-top: 9px solid var(--blue); border-bottom: 0;
+  content: ""; position: absolute; top: 3px; left: -5px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--blue); box-shadow: inset 0 0 0 4px var(--blue), inset 0 0 0 12px var(--night);
 }
 
 /* ------------------------------------------------------------------ bands */

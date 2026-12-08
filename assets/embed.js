@@ -11,7 +11,7 @@
     a.rel = 'noopener';
   });
   function post() {
-    try { parent.postMessage({ type: 'cutroom-pro-height', height: document.documentElement.scrollHeight }, '*'); } catch (err) { /* ignore */ }
+    try { parent.postMessage({ type: 'super-cut-pro-height', height: document.documentElement.scrollHeight }, '*'); } catch (err) { /* ignore */ }
   }
   window.addEventListener('load', post);
   if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
