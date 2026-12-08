@@ -23,7 +23,16 @@
   if (!v) return;
   [].slice.call(document.querySelectorAll('[data-seek]')).forEach(function (b) {
     b.addEventListener('click', function () {
-      v.currentTime = parseFloat(b.getAttribute('data-seek'));
+      var t = parseFloat(b.getAttribute('data-seek'));
+      if (v.readyState >= 1) {
+        v.currentTime = t;
+      } else {
+        // preload="none": the time only sticks once the metadata is in
+        v.addEventListener('loadedmetadata', function once() {
+          v.removeEventListener('loadedmetadata', once);
+          v.currentTime = t;
+        });
+      }
       var p = v.play();
       if (p && p.catch) p.catch(function () { /* the user starts it */ });
       v.scrollIntoView({ behavior: 'smooth', block: 'center' });
