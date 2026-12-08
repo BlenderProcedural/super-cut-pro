@@ -128,6 +128,7 @@ p { margin: 0 0 14px; }
   background: var(--night);
 }
 .frame video, .frame img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.frame iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
 figcaption { padding: 12px 16px 13px; font-size: 14px; color: var(--grey); background: var(--panel); border-top: 1px solid var(--line); }
 
 /* keys the way the timeline sees them */
@@ -201,28 +202,39 @@ footer { padding: 36px 0 44px; border-top: 1px solid var(--line); color: var(--g
 @media (max-width: 960px) {
   .ruler span:nth-of-type(even) { display: none; }
 }
+/* inside the store frame the page is laid out at 832 px and scaled to the frame (see the head script),
+   so its height is always 832 : page height and the frame never scrolls; the narrow rules below are
+   for the page opened on its own */
+html.framed, html.framed body { overflow: hidden; }
+html.framed .ruler span:nth-of-type(even) { display: none; }
+/* vw would follow the frame, not the 832 px layout: the sizes at 832 px */
+html.framed h1 { font-size: 44.93px; }
+html.framed .hero-line { font-size: 17.47px; }
+html.framed h2 { font-size: 36.61px; }
+/* 1 px lines do not shrink with the zoom, so a narrow frame runs a little long: the footer takes it */
+html.framed footer { padding-bottom: 84px; }
 @media (max-width: 760px) {
-  .wrap { padding: 0 20px; }
-  .band { padding: 52px 0; }
-  .two, .three { grid-template-columns: 1fr; gap: 22px; }
-  .settings dl { grid-template-columns: 1fr 1fr; }
-  .settings dl div:nth-child(3n) { border-right: 1px solid var(--line); }
-  .settings dl div:nth-child(2n) { border-right: 0; }
-  .settings dl div:nth-last-child(-n + 3) { border-bottom: 1px solid var(--line); }
-  .settings dl div:nth-last-child(-n + 2) { border-bottom: 0; }
-  .hero-copy { position: static; padding: 26px 0 30px; background: var(--night); }
-  .edl td:nth-child(2) { width: 120px; }
-  .ruler span { display: none; }
-  .ruler span:nth-of-type(3n + 1) { display: block; }
-  .ruler .head { left: 26% !important; }
-  .settings dd { font-size: 28px; }
+  html:not(.framed) .wrap { padding: 0 20px; }
+  html:not(.framed) .band { padding: 52px 0; }
+  html:not(.framed) .two, html:not(.framed) .three { grid-template-columns: 1fr; gap: 22px; }
+  html:not(.framed) .settings dl { grid-template-columns: 1fr 1fr; }
+  html:not(.framed) .settings dl div:nth-child(3n) { border-right: 1px solid var(--line); }
+  html:not(.framed) .settings dl div:nth-child(2n) { border-right: 0; }
+  html:not(.framed) .settings dl div:nth-last-child(-n + 3) { border-bottom: 1px solid var(--line); }
+  html:not(.framed) .settings dl div:nth-last-child(-n + 2) { border-bottom: 0; }
+  html:not(.framed) .hero-copy { position: static; padding: 26px 0 30px; background: var(--night); }
+  html:not(.framed) .edl td:nth-child(2) { width: 120px; }
+  html:not(.framed) .ruler span { display: none; }
+  html:not(.framed) .ruler span:nth-of-type(3n + 1) { display: block; }
+  html:not(.framed) .ruler .head { left: 26% !important; }
+  html:not(.framed) .settings dd { font-size: 28px; }
 }
 
 /* phones: each decision-list event is a block, its text under its name */
 @media (max-width: 600px) {
-  .edl thead { display: none; }
-  .edl tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .edl td { padding: 0; border-bottom: 0; }
-  .edl td:first-child, .edl td:nth-child(2) { width: auto; }
-  .edl td:last-child { grid-column: 1 / -1; padding-top: 6px; }
+  html:not(.framed) .edl thead { display: none; }
+  html:not(.framed) .edl tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--line); }
+  html:not(.framed) .edl td { padding: 0; border-bottom: 0; }
+  html:not(.framed) .edl td:first-child, html:not(.framed) .edl td:nth-child(2) { width: auto; }
+  html:not(.framed) .edl td:last-child { grid-column: 1 / -1; padding-top: 6px; }
 }

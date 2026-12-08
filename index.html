@@ -8,7 +8,19 @@
 <meta property="og:title" content="Super Cut Pro: video editing inside Blender">
 <meta property="og:description" content="Cut, grade, title, mix and export on a real timeline without leaving Blender.">
 <meta property="og:image" content="https://blenderprocedural.github.io/super-cut-pro/images/store/featured.jpg">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<script>
+// In the store's iframe (or with ?embed=1) the page is laid out 832 px wide and zoomed to the frame width,
+// so its height is a fixed multiple of its width and the iframe's aspect-ratio always fits it.
+(function () {
+  if (window.self === window.top && !/[?&]embed=1/.test(location.search)) return;
+  var html = document.documentElement;
+  html.classList.add('framed');
+  function fit() { html.style.zoom = (window.innerWidth / 832).toFixed(4); }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 
@@ -48,7 +60,7 @@
   <div class="wrap stack">
     <div class="slate"><span class="tc">00:01:14:00</span><span class="name">The tour</span><span class="strip" aria-hidden="true"><i class="v"></i><i class="t"></i><i class="g"></i><i class="a"></i></span></div>
     <h2>One edit, start to finish, <em>in 74 seconds.</em></h2>
-    <figure class="frame"><video src="media/tour.mp4" poster="media/tour.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="The Super Cut Pro tour: a real editing session in Blender, with music"></video></figure>
+    <figure class="frame"><iframe src="https://www.youtube-nocookie.com/embed/4OSHbTrtmmU?rel=0" title="The Super Cut Pro tour: a real editing session in Blender, with music" width="1920" height="1080" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></figure>
     <p class="note">Every shot of the window is a real session in Blender 5.3, driven by script and sped up. Sound on.</p>
   </div>
 </section>
@@ -170,7 +182,7 @@
         <p>A narrated tutorial: a flat forest render becomes a finished shot, with cloud shadows, depth fog, god rays, a lens flare and a grade, all inside the edit. Pick a chapter to jump to it.</p>
       </div>
     </div>
-    <figure class="frame"><video id="tutorial" src="media/tutorial.mp4?v=2" poster="media/tutorial.jpg?v=2" controls playsinline preload="none" width="1920" height="1080" aria-label="Narrated Stack Comp tutorial: building the forest river comp"></video></figure>
+    <figure class="frame"><iframe id="tutorial" src="https://www.youtube-nocookie.com/embed/H3dCdCc5zK0?rel=0" title="Narrated Stack Comp tutorial: building the forest river comp" width="1920" height="1080" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></figure>
     <ol class="chapters">
       <li><button type="button" data-seek="0"><b>0:00</b>Intro</button></li>
       <li><button type="button" data-seek="30"><b>0:30</b>The render and its elements</button></li>
@@ -231,6 +243,6 @@
 </footer>
 
 <script src="assets/embed.js"></script>
-<script src="assets/loops.js?v=2"></script>
+<script src="assets/loops.js?v=3"></script>
 </body>
 </html>

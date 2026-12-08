@@ -24,6 +24,12 @@
   [].slice.call(document.querySelectorAll('[data-seek]')).forEach(function (b) {
     b.addEventListener('click', function () {
       var t = parseFloat(b.getAttribute('data-seek'));
+      if (v.tagName === 'IFRAME') {
+        // a YouTube player: reload it at the chapter and start playing
+        v.src = v.src.split('?')[0] + '?rel=0&autoplay=1&start=' + Math.floor(t);
+        v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       if (v.readyState >= 1) {
         v.currentTime = t;
       } else {
