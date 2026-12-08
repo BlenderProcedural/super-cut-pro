@@ -10,7 +10,7 @@ The store description shows the page in an iframe:
 
 ```html
 <iframe src="https://blenderprocedural.github.io/super-cut-pro/?v=1"
-        width="100%" height="10400" style="border:0;display:block;width:100%"
+        width="100%" height="10494" style="border:0;display:block;width:100%"
         loading="lazy" title="Super Cut Pro"></iframe>
 ```
 
